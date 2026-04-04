@@ -43,11 +43,6 @@ coverage/
 Thumbs.db
 
 # -----------------------------
-# Git metadata (optional safety)
-# -----------------------------
-.git
-
-# -----------------------------
 # Environment / secrets
 # -----------------------------
 .env

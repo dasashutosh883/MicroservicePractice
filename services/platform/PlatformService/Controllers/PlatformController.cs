@@ -1,8 +1,10 @@
+using System.Threading.Tasks;
 using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using platformservice.Dtos;
 using platformservice.Models;
 using platformservice.Repository.Interface;
+using platformservice.SyncDataService.Http;
 
 namespace platformservice.Controllers
 {
@@ -12,11 +14,13 @@ namespace platformservice.Controllers
     {
         private readonly IPlatformRepo _repository;
         private readonly IMapper _mapper;
+        private readonly ICommandDataClient _commandDataClient;
 
-        public PlatformController(IPlatformRepo repository, IMapper mapper)
+        public PlatformController(IPlatformRepo repository, IMapper mapper, ICommandDataClient commandDataClient)
         {
             _repository = repository;
             _mapper = mapper;
+            _commandDataClient = commandDataClient;
         }
 
         [HttpGet]
@@ -27,14 +31,22 @@ namespace platformservice.Controllers
         }
 
         [HttpPost]
-        public ActionResult<PlatformReadDto> CreatePlatform(PlatformCreateDto platformCreateDto)
+        public async Task<ActionResult<PlatformReadDto>> CreatePlatform(PlatformCreateDto platformCreateDto)
         {
             var platformModel = _mapper.Map<Platform>(platformCreateDto);
             _repository.CreatePlatform(platformModel);
             _repository.SaveChanges();
 
             var platformReadDto = _mapper.Map<PlatformReadDto>(platformModel);
-
+            // Send the platform data to the CommandService
+            try
+            {
+                await _commandDataClient.SendPlatformToCommand(platformReadDto);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"--> Error sending platform data to CommandService: {ex.Message}");
+            }
             // Return CreatedAtRoute for the GET by id route and pass the numeric Id
             return CreatedAtRoute("GetPlatformById", new { id = platformReadDto.Id }, platformReadDto);
         }
