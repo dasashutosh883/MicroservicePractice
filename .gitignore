@@ -1,0 +1,69 @@
+# -----------------------------
+# Build output
+# -----------------------------
+**/bin/
+**/obj/
+**/out/
+**/publish/
+
+# -----------------------------
+# Test artifacts
+# -----------------------------
+**/TestResults/
+**/*.trx
+**/*.coverage
+coverage/
+
+# -----------------------------
+# User-specific files
+# -----------------------------
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# -----------------------------
+# IDE folders
+# -----------------------------
+.vs/
+.vscode/
+.idea/
+
+# -----------------------------
+# Logs & temp
+# -----------------------------
+*.log
+*.tmp
+*.cache
+
+# -----------------------------
+# OS files
+# -----------------------------
+.DS_Store
+Thumbs.db
+
+# -----------------------------
+# Git metadata (optional safety)
+# -----------------------------
+.git
+
+# -----------------------------
+# Environment / secrets
+# -----------------------------
+.env
+.env.*
+appsettings.Development.json
+secrets.json
+
+# -----------------------------
+# Docker (optional)
+# -----------------------------
+docker-compose*
+*.dockerignore
+
+# -----------------------------
+# Node (if frontend later)
+# -----------------------------
+node_modules/
+dist/
+build/
