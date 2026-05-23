@@ -14,7 +14,7 @@ namespace platformservice.SyncDataService.Http
         {
             _httpClient = httpClient;
             _configuration = configuration;
-            _httpClient.BaseAddress = new Uri(_configuration["CommandService"]!);
+            _httpClient.BaseAddress = new Uri(_configuration["CommandServiceURL"]!);
         }
         
 
@@ -25,7 +25,7 @@ namespace platformservice.SyncDataService.Http
                 Encoding.UTF8,
                 "application/json"
             );
-           var response= _httpClient.PostAsync("/api/v1/c/platform", httpContent);
+           var response= _httpClient.PostAsync(_configuration["CommandServiceEndpoint"]!, httpContent);
            if(response.IsCompletedSuccessfully)
            {
                 Console.WriteLine("--> Sync POST to CommandService was OK!");

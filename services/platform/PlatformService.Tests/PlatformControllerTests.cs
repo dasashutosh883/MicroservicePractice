@@ -5,6 +5,7 @@ using platformservice.Controllers;
 using platformservice.Dtos;
 using platformservice.Models;
 using platformservice.Repository.Interface;
+using platformservice.SyncDataService.Http;
 using System.Collections.Generic;
 using Xunit;
 
@@ -14,13 +15,15 @@ namespace PlatformService.Tests
     {
         private readonly Mock<IPlatformRepo> _mockRepo;
         private readonly Mock<IMapper> _mockMapper;
+        private readonly Mock<ICommandDataClient> _mockCommandDataClient;
         private readonly PlatformController _controller;
 
         public PlatformControllerTests()
         {
             _mockRepo = new Mock<IPlatformRepo>();
             _mockMapper = new Mock<IMapper>();
-            _controller = new PlatformController(_mockRepo.Object, _mockMapper.Object);
+            _mockCommandDataClient = new Mock<ICommandDataClient>();
+            _controller = new PlatformController(_mockRepo.Object, _mockMapper.Object,_mockCommandDataClient.Object);
         }
 
         [Fact]

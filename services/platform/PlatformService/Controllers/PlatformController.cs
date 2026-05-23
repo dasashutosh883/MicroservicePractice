@@ -1,10 +1,10 @@
-using System.Threading.Tasks;
 using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
-using platformservice.Dtos;
 using platformservice.Models;
 using platformservice.Repository.Interface;
 using platformservice.SyncDataService.Http;
+using PlatformService.AsyncDataService;
+using PlatformService.Dtos;
 
 namespace platformservice.Controllers
 {
@@ -15,12 +15,14 @@ namespace platformservice.Controllers
         private readonly IPlatformRepo _repository;
         private readonly IMapper _mapper;
         private readonly ICommandDataClient _commandDataClient;
+        private readonly IMessageBusClient _messageBusClient;
 
-        public PlatformController(IPlatformRepo repository, IMapper mapper, ICommandDataClient commandDataClient)
+        public PlatformController(IPlatformRepo repository, IMapper mapper, ICommandDataClient commandDataClient, IMessageBusClient messageBusClient)
         {
             _repository = repository;
             _mapper = mapper;
             _commandDataClient = commandDataClient;
+            _messageBusClient = messageBusClient;
         }
 
         [HttpGet]
@@ -46,6 +48,17 @@ namespace platformservice.Controllers
             catch (Exception ex)
             {
                 Console.WriteLine($"--> Error sending platform data to CommandService: {ex.Message}");
+            }
+            //send async message to message bus
+            try
+            {
+                var platformPublishedDto = _mapper.Map<PlatformPublishedDto>(platformReadDto);
+                platformPublishedDto.Event = "Platform_Published";
+                 _messageBusClient.PublishNewPlatform(platformPublishedDto);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"--> Error sending platform data to Message Bus: {ex.Message}");
             }
             // Return CreatedAtRoute for the GET by id route and pass the numeric Id
             return CreatedAtRoute("GetPlatformById", new { id = platformReadDto.Id }, platformReadDto);

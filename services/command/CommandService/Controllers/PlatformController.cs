@@ -1,3 +1,6 @@
+using AutoMapper;
+using commandservice.Repository.Interface;
+using CommandService.Dtos;
 using Microsoft.AspNetCore.Mvc;
 namespace CommandService.Controllers
 {
@@ -5,8 +8,19 @@ namespace CommandService.Controllers
     [ApiController]
     public class PlatformController : ControllerBase
     {
-        public PlatformController()
+        private readonly ICommandRepo _repo;
+        private readonly IMapper _mapper;
+        public PlatformController(ICommandRepo repo, IMapper mapper)
         {
+            _repo = repo;
+            _mapper = mapper;
+        }
+        [HttpGet]
+        public ActionResult<IEnumerable<PlatformReadDto>> GetPlatforms()
+        {
+            Console.WriteLine("Getting Platforms from Command Service");
+            var platformItem = _repo.GetAllPlatform();
+            return Ok(_mapper.Map<IEnumerable<PlatformReadDto>>(platformItem));
         }
         [HttpPost]
         public ActionResult TestInboundConnection()

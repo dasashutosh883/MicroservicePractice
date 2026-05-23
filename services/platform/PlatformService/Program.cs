@@ -4,6 +4,7 @@ using platformservice.Repository.Interface;
 using platformservice.Repository.Repositories;
 using platformservice.Profiles;
 using platformservice.SyncDataService.Http;
+using PlatformService.AsyncDataService;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -14,14 +15,22 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 // Register AutoMapper and scan for profiles
 builder.Services.AddAutoMapper(typeof(PlatformProfile));
-builder.Services.AddDbContext<AppDbContext>(
-    options => options.UseInMemoryDatabase("InMem"));//for in memmory database
-
-// builder.Services.AddDbContext<AppDbContext>(
-//     options => options.UseSqlServer(builder.Configuration.GetConnectionString("DBConnString"))); //for sql server database
+if (builder.Environment.IsProduction())
+{
+    Console.WriteLine("--> Using SqlServer Db");
+    builder.Services.AddDbContext<AppDbContext>(
+        options => options.UseSqlServer(builder.Configuration.GetConnectionString("platformconnstrng")));
+}
+else
+{
+    Console.WriteLine("--> Using InMem Db");
+    builder.Services.AddDbContext<AppDbContext>(
+        options => options.UseInMemoryDatabase("InMem")); //for in memory database
+}
 
 builder.Services.AddScoped<IPlatformRepo, PlatformRepo>();
 builder.Services.AddHttpClient<ICommandDataClient, HttpCommandDataClient>();
+builder.Services.AddSingleton<IMessageBusClient, MessageBusClient>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -35,6 +44,6 @@ app.UseHttpsRedirection();
 app.UseAuthorization();
 
 app.MapControllers();
-PrepDb.PrepPopulation(app);
+PrepDb.PrepPopulation(app, app.Environment.IsProduction());
 
 await app.RunAsync();

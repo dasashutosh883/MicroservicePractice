@@ -1,4 +1,5 @@
 using platformservice.Dtos;
+using PlatformService.Dtos;
 
 namespace platformservice.SyncDataService.Http
 {
@@ -6,4 +7,4 @@ namespace platformservice.SyncDataService.Http
     {
         Task SendPlatformToCommand(PlatformReadDto platform);
     }
-}
+}       

@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace platformservice.Dtos
+namespace PlatformService.Dtos
 {
     public class PlatformCreateDto
     {

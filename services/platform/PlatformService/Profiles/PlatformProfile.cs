@@ -10,6 +10,8 @@ namespace platformservice.Profiles
             //source -> target
             CreateMap<Platform, PlatformReadDto>();
             CreateMap<PlatformCreateDto, Platform>();
+            CreateMap<Platform, PlatformPublishedDto>()
+                .ForMember(dest => dest.Event, opt => opt.MapFrom(src => "Platform_Published"));
         }
     }
 }

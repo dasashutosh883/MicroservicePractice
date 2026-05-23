@@ -16,3 +16,33 @@ spec:
       containers:
         - name: platformservice
           image: dasashutosh/platformservice:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080
+          env:
+            - name: ASPNETCORE_URLS
+              value: "http://+:8080"
+          resources:
+            requests:
+              memory: "128Mi"
+              cpu: "100m"
+              ephemeral-storage: "512Mi"
+            limits:
+              memory: "256Mi"
+              cpu: "250m"
+              ephemeral-storage: "1Gi"
+
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: platformservice-clusterip
+spec:
+  type: ClusterIP
+  selector:
+    app: platformservice
+  ports:
+    - protocol: TCP
+      port: 8080
+      targetPort: 8080

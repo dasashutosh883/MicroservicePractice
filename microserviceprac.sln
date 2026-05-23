@@ -15,6 +15,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "command", "command", "{B091
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CommandService", "services\command\CommandService\CommandService.csproj", "{A5D8F7CA-FBFE-4578-B53F-EC7B56EE11FE}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CommandService.Tests", "services\command\CommandService.Tests\CommandService.Tests.csproj", "{A39487C3-E785-4AD8-AE62-1AC40AD5EDC5}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -61,6 +63,18 @@ Global
 		{A5D8F7CA-FBFE-4578-B53F-EC7B56EE11FE}.Release|x64.Build.0 = Release|Any CPU
 		{A5D8F7CA-FBFE-4578-B53F-EC7B56EE11FE}.Release|x86.ActiveCfg = Release|Any CPU
 		{A5D8F7CA-FBFE-4578-B53F-EC7B56EE11FE}.Release|x86.Build.0 = Release|Any CPU
+		{A39487C3-E785-4AD8-AE62-1AC40AD5EDC5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A39487C3-E785-4AD8-AE62-1AC40AD5EDC5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A39487C3-E785-4AD8-AE62-1AC40AD5EDC5}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{A39487C3-E785-4AD8-AE62-1AC40AD5EDC5}.Debug|x64.Build.0 = Debug|Any CPU
+		{A39487C3-E785-4AD8-AE62-1AC40AD5EDC5}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{A39487C3-E785-4AD8-AE62-1AC40AD5EDC5}.Debug|x86.Build.0 = Debug|Any CPU
+		{A39487C3-E785-4AD8-AE62-1AC40AD5EDC5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A39487C3-E785-4AD8-AE62-1AC40AD5EDC5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A39487C3-E785-4AD8-AE62-1AC40AD5EDC5}.Release|x64.ActiveCfg = Release|Any CPU
+		{A39487C3-E785-4AD8-AE62-1AC40AD5EDC5}.Release|x64.Build.0 = Release|Any CPU
+		{A39487C3-E785-4AD8-AE62-1AC40AD5EDC5}.Release|x86.ActiveCfg = Release|Any CPU
+		{A39487C3-E785-4AD8-AE62-1AC40AD5EDC5}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -71,6 +85,7 @@ Global
 		{B4C450A5-58EF-4596-817A-F76B9C0E5268} = {F8F6F515-F4E8-C7DB-4759-7A6A4774FFD8}
 		{B09128DA-8978-FBD7-238D-4CE5256CE755} = {5854FF58-B8C5-05C6-5BF2-ACE42193F22B}
 		{A5D8F7CA-FBFE-4578-B53F-EC7B56EE11FE} = {B09128DA-8978-FBD7-238D-4CE5256CE755}
+		{A39487C3-E785-4AD8-AE62-1AC40AD5EDC5} = {B09128DA-8978-FBD7-238D-4CE5256CE755}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {37CA2EDF-0658-4F3A-96C8-CAECDCA9BBE1}
